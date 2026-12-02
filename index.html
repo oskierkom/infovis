@@ -39,12 +39,36 @@
             letter-spacing: -.02em;
             margin: 0;
         }
+        .group { margin-bottom: 64px; }
+        .group-title {
+            display: flex;
+            align-items: baseline;
+            gap: 12px;
+            font-size: 22px;
+            font-weight: 650;
+            letter-spacing: -.01em;
+            margin: 0 0 24px;
+            padding-bottom: 8px;
+            border-bottom: 1px solid var(--border);
+        }
+        .group-title span {
+            font-size: 13px;
+            font-weight: 400;
+            color: var(--muted);
+        }
         section { margin-bottom: 40px; }
-        h2 {
+        h3 {
             font-size: 18px;
             font-weight: 600;
             margin: 0 0 12px;
         }
+        .flourish-fallback {
+            font-size: 12px;
+            color: var(--muted);
+            margin-top: 8px;
+            word-break: break-all;
+        }
+        .flourish-fallback a { color: inherit; }
         .card {
             background: var(--card);
             border: 1px solid var(--border);
@@ -74,21 +98,46 @@
             <h1>Mis trabajos de InfoVis</h1>
         </header>
 
-        <section>
-            <h2>Sankey</h2>
-            <div class="card">
-                <object data="sankey.svg" type="image/svg+xml" aria-label="Diagrama Sankey"></object>
-            </div>
-        </section>
+        <div class="group">
+            <h2 class="group-title">RAWGraphs <span>SVG exportados</span></h2>
 
-        <section>
-            <h2>Bump chart</h2>
-            <div class="card">
-                <object data="bumpchart.svg" type="image/svg+xml" aria-label="Bump chart"></object>
-            </div>
-        </section>
+            <section>
+                <h3>Sankey</h3>
+                <div class="card">
+                    <object data="sankey.svg" type="image/svg+xml" aria-label="Diagrama Sankey"></object>
+                </div>
+            </section>
 
-        <footer>Gráficos hechos con RAWGraphs.</footer>
+            <section>
+                <h3>Bump chart</h3>
+                <div class="card">
+                    <object data="bumpchart.svg" type="image/svg+xml" aria-label="Bump chart"></object>
+                </div>
+            </section>
+        </div>
+
+        <div class="group">
+            <h2 class="group-title">Flourish <span>Gráficos interactivos</span></h2>
+
+            <section>
+                <h3>Gráfico 1</h3>
+                <div class="card">
+                    <div class="flourish-embed flourish-chart" data-src="visualisation/31111476"><noscript><img src="https://public.flourish.studio/visualisation/31111476/thumbnail" width="100%" alt="chart visualization" /></noscript></div>
+                    <div class="flourish-fallback" data-for="visualisation/31111476"><a href="https://public.flourish.studio/visualisation/31111476/visualisation.json?ref=embed-script">https://public.flourish.studio/visualisation/31111476/visualisation.json?ref=embed-script</a></div>
+                </div>
+            </section>
+
+            <section>
+                <h3>Gráfico 2</h3>
+                <div class="card">
+                    <div class="flourish-embed flourish-chart" data-src="visualisation/31111554"><noscript><img src="https://public.flourish.studio/visualisation/31111554/thumbnail" width="100%" alt="chart visualization" /></noscript></div>
+                    <div class="flourish-fallback" data-for="visualisation/31111554"><a href="https://public.flourish.studio/visualisation/31111554/visualisation.json?ref=embed-script">https://public.flourish.studio/visualisation/31111554/visualisation.json?ref=embed-script</a></div>
+                </div>
+            </section>
+        </div>
+
+        <footer>Gráficos hechos con RAWGraphs y Flourish.</footer>
     </main>
+    <script src="https://public.flourish.studio/resources/embed.js"></script>
 </body>
 </html>
