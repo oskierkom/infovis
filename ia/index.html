@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ingredientes de pizza por género</title>
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#191919);--ink:light-dark(#191919,#efefef);--mute:light-dark(#666,#9c9c9c);--line:light-dark(#e6e6e6,#333);--m:light-dark(#257de0,#338ced);--f:light-dark(#e0702b,#e76624)}
+*{box-sizing:border-box}
+body{margin:0;padding:24px 16px;background:var(--bg);color:var(--ink);font:14px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+.chart{max-width:760px;margin:0 auto}
+h1{font-size:20px;margin:0 0 4px}
+.sub{color:var(--mute);margin:0 0 14px}
+.key{display:flex;gap:16px;flex-wrap:wrap;color:var(--mute);margin-bottom:10px}
+.key i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px}
+.key .tk{width:2px;height:12px;border-radius:0;background:var(--ink);vertical-align:-2px}
+.row,.ax{display:grid;grid-template-columns:7.5em minmax(0,1fr) 3em 3.5em;gap:8px;align-items:center}
+.row{height:28px}.row:hover{background:light-dark(#f5f5f5,#232323)}
+.n{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.num{text-align:right;font-variant-numeric:tabular-nums}.g{color:var(--mute)}
+.tr{position:relative;height:100%;background:linear-gradient(var(--line),var(--line)) 0 50%/100% 1px no-repeat}
+.ln{position:absolute;top:50%;height:3px;transform:translateY(-50%);background:var(--line)}
+.d{position:absolute;top:50%;width:11px;height:11px;border-radius:50%;transform:translate(-50%,-50%);box-shadow:0 0 0 2px var(--bg)}
+.t{position:absolute;top:25%;bottom:25%;width:2px;background:var(--ink);transform:translateX(-1px)}
+.ax{color:var(--mute);font-size:12px;margin-top:4px}.ax>div{position:relative;height:16px}.ax span{position:absolute;transform:translateX(-50%)}
+.hd{color:var(--mute);font-size:12px}
+#tip{position:fixed;pointer-events:none;background:var(--ink);color:var(--bg);padding:6px 9px;border-radius:6px;font-size:12px;opacity:0;white-space:nowrap}
+</style></head><body>
+<div class="chart">
+<h1>Preferencia de ingredientes de pizza por género</h1>
+<p class="sub">% de encuestados, ordenado por total. La brecha es hombres − mujeres, en puntos porcentuales.</p>
+<div class="key"><span><i style="background:var(--m)"></i>Hombres</span><span><i style="background:var(--f)"></i>Mujeres</span><span><i class="tk"></i>Total</span></div>
+<div class="row hd"><span></span><span></span><span class="num">Total</span><span class="num">Brecha</span></div>
+<div id="rows"></div>
+<div class="ax"><span></span><div id="ticks"></div><span></span><span></span></div>
+</div>
+<div id="tip"></div>
+<script>
+{
+const data=[["Mushrooms",65,63,68],["Onion",62,62,63],["Ham",61,66,56],["Peppers",60,63,57],["Chicken",56,60,52],["Pepperoni",56,66,46],["Tomato",51,49,54],["Bacon",49,56,43],["Pineapple",42,40,44],["Sweetcorn",42,38,46],["Beef",36,47,26],["Olives",33,33,32],["Chillies",31,42,22],["Jalapenos",30,39,21],["Spinach",26,20,32],["Pork",25,34,17],["Tuna",22,23,21],["Anchovies",18,21,15],["Something else",11,12,10]];
+const MAX=70,x=v=>v/MAX*100,tip=document.getElementById('tip');
+const rows=document.getElementById('rows');
+rows.innerHTML=data.map(([n,t,m,f],i)=>{const g=m-f,lo=Math.min(m,f),hi=Math.max(m,f);
+ return `<div class="row" data-i="${i}"><span class="n">${n}</span><div class="tr"><div class="ln" style="left:${x(lo)}%;width:${x(hi)-x(lo)}%"></div><div class="t" style="left:${x(t)}%"></div><div class="d" style="left:${x(m)}%;background:var(--m)"></div><div class="d" style="left:${x(f)}%;background:var(--f)"></div></div><span class="num">${t}%</span><span class="num g">${g>0?'+':''}${g}</span></div>`}).join('');
+document.getElementById('ticks').innerHTML=[0,10,20,30,40,50,60,70].map(v=>`<span style="left:${x(v)}%">${v}</span>`).join('');
+rows.querySelectorAll('.row').forEach(r=>{const[n,t,m,f]=data[+r.dataset.i];
+ r.addEventListener('mousemove',e=>{tip.innerHTML=`<b>${n}</b><br>Total ${t}% · Hombres ${m}% · Mujeres ${f}%`;tip.style.opacity=1;tip.style.left=Math.min(e.clientX+12,innerWidth-tip.offsetWidth-8)+'px';tip.style.top=e.clientY+12+'px'});
+ r.addEventListener('mouseleave',()=>tip.style.opacity=0)});
+}
+</script>
+</body></html>
