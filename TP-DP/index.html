@@ -55,10 +55,11 @@
             font-family: var(--serif); font-size: clamp(19px, 2.2vw, 24px); line-height: 1.45;
             color: var(--ink-soft); max-width: 640px; margin: 0 0 44px;
         }
-        .shelf { display: grid; grid-template-columns: repeat(4, 1fr); border-top: 2px solid var(--ink); border-bottom: 1px solid var(--rule); }
+        .shelf { display: grid; grid-template-columns: repeat(6, 1fr); border-top: 2px solid var(--ink); border-bottom: 1px solid var(--rule); }
         .shelf div { padding: 18px 16px 18px 0; }
         .shelf div + div { padding-left: 16px; border-left: 1px solid var(--rule); }
-        .shelf b { display: block; font-family: var(--serif); font-weight: 600; font-size: clamp(32px, 4.5vw, 46px); line-height: 1; letter-spacing: -.02em; }
+        .scope { font-size: 12px; color: var(--muted); max-width: 640px; margin: 12px 0 0; }
+        .shelf b { display: block; font-family: var(--serif); font-weight: 600; font-size: clamp(30px, 4vw, 40px); line-height: 1; letter-spacing: -.02em; }
         .shelf span { font-size: 13px; color: var(--ink-soft); }
         .scroll-cue { margin-top: 44px; font-size: 13px; color: var(--muted); text-decoration: none; }
         .scroll-cue::after { content: " ↓"; display: inline-block; animation: bob 1.8s ease-in-out infinite; }
@@ -126,7 +127,7 @@
         }
         @media (max-width: 640px) {
             .shelf { grid-template-columns: 1fr 1fr; }
-            .shelf div:nth-child(3) { padding-left: 0; border-left: 0; }
+            .shelf div:nth-child(odd) { padding-left: 0; border-left: 0; }
             .shelf div:nth-child(n+3) { border-top: 1px solid var(--rule); }
             .versus b { font-size: 34px; }
         }
@@ -140,11 +141,14 @@
         <h1>Mis libros,<br><em>una biografía</em></h1>
         <p class="lead">Cada libro que pasó por mis manos, anotado: cómo llegó, en qué formato, cuándo lo leí y qué me pareció.</p>
         <div class="shelf">
-            <div><b>184</b><span>libros registrados</span></div>
+            <div><b>184</b><span>libros registrados*</span></div>
             <div><b>104</b><span>leídos</span></div>
+            <div><b>27</b><span>abandonados</span></div>
+            <div><b>32</b><span>pendientes</span></div>
             <div><b>22</b><span>países de origen</span></div>
             <div><b>15</b><span>relecturas</span></div>
         </div>
+        <p class="scope">* Solo libros de ocio que leí o quise leer desde 2021. Lo leído antes no aparece, salvo que lo haya releído en el período, y tampoco lo que leí por trabajo o estudio.</p>
         <a class="scroll-cue" href="#cap1">Empezar a leer</a>
     </header>
 
@@ -248,7 +252,7 @@
                 <li><span>Menos libros no significa leer menos.</span></li>
             </ol>
         </div>
-        <footer>Fuente: biblioteca personal (184 libros). Visualizaciones: RAWGraphs, Datawrapper, Flourish y Tableau Public.</footer>
+        <footer>Fuente: biblioteca personal (184 libros de ocio, leídos o pendientes desde 2021; se excluyen lecturas de trabajo y estudio). Visualizaciones: RAWGraphs, Datawrapper, Flourish y Tableau Public.</footer>
     </aside>
 
     <script>
