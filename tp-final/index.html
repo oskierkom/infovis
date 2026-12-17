@@ -19,10 +19,12 @@
     --card: #ffffff;
     --serif: Georgia, "Iowan Old Style", "Times New Roman", serif;
     --sans: "Helvetica Neue", Helvetica, Arial, system-ui, sans-serif;
+    --text-w: 820px;   /* columna de texto */
+    --fig-w: 960px;    /* tarjetas de los gráficos */
   }
   * { box-sizing: border-box; }
   html { scroll-behavior: smooth; }
-  body { margin: 0; background: var(--paper); color: var(--ink); font: 18px/1.65 var(--serif); }
+  body { margin: 0; background: var(--paper); color: var(--ink); font: 19px/1.65 var(--serif); }
   a { color: var(--comp); }
 
   /* ---------- Encabezado del TP ---------- */
@@ -53,7 +55,7 @@
 
   /* ---------- Cuerpo ---------- */
   main { padding-bottom: 40px; }
-  .chapter { max-width: 720px; margin: 0 auto; padding: 56px 24px 0; }
+  .chapter { max-width: var(--text-w); margin: 0 auto; padding: 56px 24px 0; }
   .chapter .num { font: 700 13px/1 var(--sans); letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
   h2 { font-size: 34px; line-height: 1.15; margin: 10px 0 18px; }
   h3 { font: 700 19px/1.3 var(--sans); margin: 32px 0 10px; }
@@ -61,17 +63,17 @@
   .hl { color: var(--arg); font-weight: 700; }
   .hl-comp { color: var(--comp); font-weight: 700; }
 
-  figure.viz { max-width: 1000px; margin: 32px auto 8px; padding: 0 24px; }
-  .viz-card { background: var(--card); border: 1px solid var(--line); border-radius: 6px; padding: 24px 20px 16px;
+  figure.viz { max-width: var(--fig-w); margin: 36px auto 8px; padding: 0 24px; }
+  .viz-card { background: var(--card); border: 1px solid var(--line); border-radius: 6px; padding: 28px 24px 18px;
               overflow-x: auto; box-shadow: 0 1px 2px rgba(0,0,0,.04); }
-  .viz-card > div { min-height: 200px; }
+  .viz-card > div { min-height: 200px; width: fit-content; max-width: 100%; margin: 0 auto; }
   .vega-bindings { font: 13px var(--sans); margin-top: 10px; display: flex; flex-wrap: wrap; gap: 8px 20px; }
   .vega-bind select, .vega-bind input { font: 13px var(--sans); }
-  figcaption { font: 14px/1.5 var(--sans); color: var(--muted); max-width: 720px; margin: 12px auto 0; }
+  figcaption { font: 14.5px/1.55 var(--sans); color: var(--muted); max-width: calc(var(--text-w) - 48px); margin: 14px auto 0; }
   figcaption b { color: #333; }
   .error { font: 14px var(--sans); color: #b00020; }
 
-  .answer { max-width: 720px; margin: 24px auto 0; padding: 0 24px; }
+  .answer { max-width: var(--text-w); margin: 24px auto 0; padding: 0 24px; }
   .answer div { border-left: 4px solid var(--arg); background: #fff4ef; padding: 14px 18px; border-radius: 0 4px 4px 0;
                 font: 16px/1.55 var(--sans); }
 
@@ -100,6 +102,7 @@
     .hero { padding-top: 40px; }
     .dek { font-size: 19px; }
     h2 { font-size: 28px; }
+    .viz-card { padding: 18px 12px 12px; }
   }
 </style>
 </head>
@@ -140,48 +143,43 @@
 
   <figure class="viz">
     <div class="viz-card"><div id="viz1"></div></div>
-    <figcaption><b>Cómo leerlo:</b> cada línea es un país; más abajo es mejor. Usá el menú para cambiar el país que se compara con Argentina. Acercá el mouse a una línea gris para ver qué país es. Pasá el mouse por los puntos para ver el puesto regional y el cambio desde la primera evaluación. Chile y Trinidad y Tobago no aparecen porque participaron en una sola de estas tres evaluaciones.</figcaption>
+    <figcaption><b>Cómo leerlo:</b> cada línea es un país; menor puntaje es mejor. El menú desplegable permite cambiar el país que se compara con Argentina.</figcaption>
   </figure>
-
-  <div class="answer"><div><b>Respuesta:</b> Argentina empeoró mientras parte de la región avanzaba. De los 14 países evaluados en 2006 y en 2019, la mitad mejoró. Argentina pasó del 6.º puesto regional en 2006 (de 14 países) al 7.º en 2019 (de 15).</div></div>
 
   <!-- ===================== 2 ===================== -->
   <section class="chapter" id="ingreso">
     <div class="num">Parte 2 · El contexto</div>
     <h2>No es (solo) una cuestión de plata</h2>
     <p>Los países más ricos suelen tener menos pobreza de aprendizaje. La relación es fuerte: la correlación entre el logaritmo del PBI per cápita y la pobreza de aprendizaje es de −0,85. Por eso la pregunta justa no es si Argentina está peor que Finlandia, sino si está peor que los países con su mismo nivel de ingreso.</p>
-    <p>La respuesta es sí, y por mucho. Con un PBI per cápita de unos 26.600 dólares (PPA), los países con ese ingreso tienen en promedio alrededor de <b>32%</b> de pobreza de aprendizaje. Argentina tiene <span class="hl">59%</span>. Países con ingresos parecidos, como Chile (27%), Costa Rica (34%), Uruguay (44%) o Turquía (19%), están mucho mejor.</p>
-    <p>Además, el problema no es el acceso: solo el <b>0,5%</b> de los chicos argentinos está fuera de la escuela. Casi toda la pobreza de aprendizaje ocurre <b>dentro del aula</b>.</p>
+    <p>La respuesta es sí, y por mucho. En 2019, Argentina tenía un PBI per cápita de unos US$26.000 (PPA) a precios de 2021 (unos US$10.000 corrientes). Los países con ese ingreso tienen, en promedio, alrededor de un <b>32%</b> de pobreza de aprendizaje. Argentina tiene <span class="hl">59%</span>. Países con ingresos parecidos, como Chile (27%), Costa Rica (34%), Uruguay (44%) o Turquía (19%), están mucho mejor.</p>
+    <p>Además, el problema no es el acceso: solo el <b>0,5%</b> de los chicos argentinos están fuera de la escuela. La mayoría de la pobreza de aprendizaje ocurre <b>dentro del aula</b>.</p>
   </section>
 
   <figure class="viz">
     <div class="viz-card"><div id="viz2"></div></div>
-    <figcaption><b>Cómo leerlo:</b> cada círculo es un país, y su tamaño indica la población. La línea punteada marca el nivel típico de los países con cada ingreso; los que están por encima tienen más pobreza de aprendizaje de la esperada. Hacé click en un país para ver, abajo, si el problema son los chicos fuera de la escuela o los que están en el aula sin aprender (Shift+click suma países). Hacé click en la leyenda para filtrar por región.</figcaption>
+    <figcaption><b>Cómo leerlo:</b> cada círculo es un país con un tamaño acorde a su población. La línea punteada marca el nivel típico de los países con cada ingreso; los que están por encima tienen más pobreza de aprendizaje de la esperada. Hacé click en la leyenda para filtrar por región.</figcaption>
   </figure>
 
-  <div class="answer"><div><b>Respuesta:</b> No. Argentina tiene 27 puntos más de pobreza de aprendizaje que lo esperado para su ingreso: es el 8.º país del mundo que más se aleja de lo esperado, entre 110 con más de un millón de habitantes. Y casi todo ese déficit ocurre entre chicos que sí van a la escuela.</div></div>
 
   <!-- ===================== 3 ===================== -->
   <section class="chapter" id="universidad">
     <div class="num">Parte 3 · La universidad</div>
     <h2>Entrar no es recibirse</h2>
-    <p>La historia se repite en la universidad. Entre 2005 y 2012, cuando la generación que hoy tiene entre 30 y 34 años estaba en edad universitaria, la matrícula universitaria argentina promedió <b>71%</b>, casi lo mismo que la de España (73%). Hoy, el 52% de los españoles de esa edad tiene título. En Argentina, solo el <span class="hl">22%</span>.</p>
-    <p>En el mundo, inscribir más estudiantes suele traducirse en más graduados: la correlación entre ambas variables es de 0,84. Argentina es la excepción más grande. Para su nivel de matrícula se esperaría alrededor de un <b>50%</b> de graduados, y tiene menos de la mitad. <span class="hl-comp">Chile</span>, con menos matrícula (60%), tiene el doble de graduados (45%).</p>
+    <p>La historia se repite en la universidad. Entre 2005 y 2012, cuando la generación que hoy tiene entre 30 y 34 años estaba en edad universitaria, la matrícula universitaria argentina promedió el <b>71%</b>, casi lo mismo que en España (73%). Hoy, el 52% de los españoles de esa edad tiene título. En Argentina, solo el <span class="hl">22%</span>.</p>
+    <p>Por lo general, más inscriptos suele traducirse en más graduados: la correlación entre ambas variables es de 0,84. Argentina es la excepción; para su nivel de matrícula se esperaría alrededor de un <b>50%</b> de graduados, y tiene menos de la mitad. <span class="hl-comp">Chile</span>, con menos matrícula (60%), tiene el doble de graduados (45%).</p>
   </section>
 
   <figure class="viz">
     <div class="viz-card"><div id="viz3"></div></div>
-    <figcaption><b>Cómo leerlo:</b> el eje horizontal muestra cuántos se inscribían en la universidad; el vertical, cuántos de esa generación tienen hoy un título. La línea punteada es la relación típica entre países, y la línea vertical punteada mide cuánto le falta a cada país resaltado para llegar a lo esperado. Con el deslizador podés excluir países chicos, y con el menú, elegir con quién comparar a Argentina.</figcaption>
+    <figcaption><b>Cómo leerlo:</b> el eje horizontal muestra la cantidad de inscriptos en universidades; el vertical, cuántos de esa generación tienen hoy un título. La línea punteada es la relación típica entre países.</figcaption>
   </figure>
-
-  <div class="answer"><div><b>Respuesta:</b> En general sí. Pero Argentina es el país que más se aleja de esa regla: tiene 28 puntos menos de graduados que los esperados para su matrícula, el mayor desvío entre 120 países. El resultado se mantiene con todas las ventanas de años y umbrales de población que probamos.</div></div>
 
   <!-- ===================== Cierre ===================== -->
   <section class="chapter" id="cierre">
     <div class="num">Cierre</div>
     <h2>Mucha escuela, poco aprendizaje</h2>
-    <p>Las tres piezas cuentan una misma historia. Argentina logró algo que muchos países todavía no consiguieron: que casi todos los chicos vayan a la escuela y que la universidad sea masiva. Pero ese acceso no se traduce en aprendizaje ni en títulos. El problema aparece a los 10 años, no se explica por el nivel de ingreso del país y vuelve a aparecer en la universidad.</p>
-    <p>Los datos no dicen <em>por qué</em> pasa esto: muestran correlaciones, no causas. Lo que sí muestran es que, en educación, la pregunta pendiente para Argentina no es cuántos llegan al aula sino cuánto aprenden una vez adentro.</p>
+    <p>Las tres piezas cuentan una misma historia. Argentina logró algo que muchos países todavía no consiguieron: que casi todos los chicos vayan a la escuela y que la universidad sea masiva. Pero ese acceso no se traduce en aprendizaje ni en graduados. El problema aparece a los 10 años, no se explica por el nivel de ingreso del país y vuelve a aparecer en la universidad.</p>
+    <p>Los datos no dicen <em>por qué</em> pasa esto: muestran correlaciones, no causas. Lo que sí muestran es que, en educación, la pregunta pendiente para Argentina no es cuántos llegan al aula sino cuánto aprenden o qué sucede una vez dentro.</p>
   </section>
 
 </main>
@@ -210,8 +208,9 @@
       <li><b>Solo países:</b> descartamos los agregados (regiones, grupos de ingreso, "Mundo") y, en cada dimensión, nos quedamos con el valor total (<code>_T</code>, o <code>_Z</code> en el HCI+).</li>
       <li><b>Comparación regional (parte 1):</b> usamos solo las tres rondas de UNESCO-LLECE (2006, 2013 y 2019), que aplican la misma prueba en todos los países, e incluimos los países con al menos dos rondas.</li>
       <li><b>Comparación mundial (parte 2):</b> tomamos la última medición de cada país desde 2010 (114 países), con el PBI y la población del mismo año. Quedaron afuera 11 países cuya última medición es anterior a 2010.</li>
+      <li><b>PBI per cápita a paridad de poder adquisitivo (PPA), en dólares constantes de 2021:</b> la PPA corrige las diferencias de precios entre países, y es el estándar para comparar niveles de ingreso. "Constantes de 2021" indica que todos los años se expresan a precios de 2021 para descontar la inflación; no es el año del dato. Para Argentina usamos el valor de 2019 (26.630), el año de su medición. En dólares corrientes ese año fueron unos 9.960 dólares (indicador <code>WB_WDI_NY_GDP_PCAP_CD</code>).</li>
       <li><b>Composición de la pobreza de aprendizaje:</b> el Banco Mundial la define como la suma de dos grupos. "Fuera de la escuela" es el indicador <code>SD</code>; "en la escuela sin aprender" se calcula como <code>LP − SD</code>, para que ambas partes estén expresadas sobre el total de chicos.</li>
-      <li><b>Nivel esperado según el ingreso:</b> es una recta por mínimos cuadrados, <code>LP = a + b·ln(PBI pc)</code>, ajustada con los 110 países de más de un millón de habitantes (r = −0,85). Usamos el logaritmo porque la relación es más lineal en esa escala: con todos los países, r = −0,86 usando el logaritmo y −0,72 sin él. Los valores esperados se acotan a 0–100%.</li>
+      <li><b>Nivel esperado según el ingreso:</b> es una recta por mínimos cuadrados, <code>LP = a + b * ln(PBI pc)</code>, ajustada con los 110 países de más de un millón de habitantes (r = −0,85). Usamos el logaritmo porque la relación es más lineal en esa escala: con todos los países, r = −0,86 usando el logaritmo y −0,72 sin él. Los valores esperados se acotan a 0–100%.</li>
       <li><b>Universidad (parte 3):</b> comparamos la matrícula promedio de 2005–2012 (con al menos tres años con dato) con la finalización de 2025, porque es la misma generación: quienes hoy tienen 30–34 años tenían 17–24 en ese período. La relación típica es una recta ajustada con los 120 países de más de un millón de habitantes (r = 0,84). Descartamos los valores iguales a 0% o a 100%, que en la fuente son errores (Bermudas, Hong Kong y San Vicente y las Granadinas).</li>
       <li><b>Umbral de un millón de habitantes:</b> evita que los microestados, con estimaciones menos confiables, muevan las rectas. Lo pusimos a prueba: con umbrales de 0 a 10 millones, Argentina queda entre el 4.º y el 8.º puesto en la parte 2, y siempre 1.ª en la parte 3. En esta última probamos además cuatro ventanas de años distintas.</li>
       <li><b>Por qué no contamos la historia del gasto:</b> el gasto educativo como porcentaje del PBI casi no se relaciona con los resultados, y la relación del gasto por alumno se reduce a la mitad o menos al descontar el nivel de ingreso del país (correlación parcial).</li>
@@ -249,6 +248,44 @@
 
 <script>
   const opciones = { actions: false, renderer: "svg", formatLocale: window.FORMAT_LOCALE };
+
+  // Parte títulos y subtítulos largos en varias líneas según el ancho de la tarjeta,
+  // para que ningún gráfico necesite scroll horizontal.
+  const lienzo = document.createElement("canvas").getContext("2d");
+  function partir(texto, anchoPx, fuente) {
+    lienzo.font = fuente;
+    const lineas = [];
+    for (const parrafo of [].concat(texto)) {
+      let actual = "";
+      for (const palabra of String(parrafo).split(" ")) {
+        const prueba = actual ? actual + " " + palabra : palabra;
+        if (actual && lienzo.measureText(prueba).width > anchoPx) { lineas.push(actual); actual = palabra; }
+        else actual = prueba;
+      }
+      lineas.push(actual);
+    }
+    return lineas;
+  }
+  function ajustarTitulos(spec, anchoPx) {
+    const fam = (spec.config && spec.config.font) || "Helvetica Neue, Helvetica, Arial, sans-serif";
+    const cfg = (spec.config && spec.config.title) || {};
+    const recorrer = nodo => {
+      if (!nodo || typeof nodo !== "object") return;
+      const t = nodo.title;
+      if (t && typeof t === "object" && !Array.isArray(t) && t.text) {
+        const fs = t.fontSize || cfg.fontSize || 19, sfs = t.subtitleFontSize || cfg.subtitleFontSize || 12.5;
+        t.text = partir(t.text, anchoPx, `bold ${fs}px ${fam}`);
+        if (t.subtitle) t.subtitle = partir(t.subtitle, anchoPx, `${sfs}px ${fam}`);
+      }
+      // En pantallas angostas, achica el área de dibujo para que entre en la tarjeta
+      if (typeof nodo.width === "number") nodo.width = Math.max(260, Math.min(nodo.width, anchoPx - 80));
+      const ley = nodo.encoding && nodo.encoding.color && nodo.encoding.color.legend;
+      if (ley && ley.columns && anchoPx < 640) ley.columns = anchoPx < 420 ? 1 : 2;
+      for (const k of ["vconcat", "hconcat", "concat", "layer"]) (nodo[k] || []).forEach(recorrer);
+    };
+    recorrer(spec);
+    return spec;
+  }
   const graficos = { viz1: "grafico_1", viz2: "grafico_2", viz3: "grafico_3" };
   for (const [id, clave] of Object.entries(graficos)) {
     const el = document.getElementById(id);
@@ -256,7 +293,9 @@
       el.innerHTML = '<p class="error">No se pudo cargar el gráfico. Verificá la conexión a internet (las librerías de Vega se cargan desde un CDN) y que exista <code>visualizaciones/specs.js</code>.</p>';
       continue;
     }
-    vegaEmbed(el, window.SPECS[clave], opciones).catch(err => {
+    const ancho = el.parentElement.clientWidth - 48;
+    const spec = ajustarTitulos(structuredClone(window.SPECS[clave]), Math.min(ancho, 860));
+    vegaEmbed(el, spec, opciones).catch(err => {
       el.innerHTML = '<p class="error">Error al dibujar el gráfico: ' + err.message + '</p>';
     });
   }
