@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>La paradoja educativa argentina · TP Final CD.06 InfoVis · Grupo 9</title>
+<script src="https://cdn.jsdelivr.net/npm/vega@6"></script>
+<script src="https://cdn.jsdelivr.net/npm/vega-lite@6.4.1"></script>
+<script src="https://cdn.jsdelivr.net/npm/vega-embed@7"></script>
+<script src="visualizaciones/specs.js"></script>
+<style>
+  :root {
+    --arg: #E4572E;
+    --comp: #2E86AB;
+    --ink: #1d1d1f;
+    --muted: #5f6368;
+    --line: #e6e3dc;
+    --paper: #fbfaf7;
+    --card: #ffffff;
+    --serif: Georgia, "Iowan Old Style", "Times New Roman", serif;
+    --sans: "Helvetica Neue", Helvetica, Arial, system-ui, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: var(--paper); color: var(--ink); font: 18px/1.65 var(--serif); }
+  a { color: var(--comp); }
+
+  /* ---------- Encabezado del TP ---------- */
+  .masthead { background: var(--ink); color: #fff; font-family: var(--sans); font-size: 14px; }
+  .masthead .inner { max-width: 1040px; margin: 0 auto; padding: 14px 24px; display: flex; flex-wrap: wrap;
+                     gap: 6px 24px; justify-content: space-between; align-items: center; }
+  .masthead strong { letter-spacing: .04em; text-transform: uppercase; }
+  .masthead .grupo { color: #c9c9c9; }
+  .masthead .grupo b { color: #fff; font-weight: 600; }
+
+  /* ---------- Portada ---------- */
+  .hero { max-width: 1040px; margin: 0 auto; padding: 64px 24px 24px; }
+  .kicker { font: 700 13px/1 var(--sans); letter-spacing: .14em; text-transform: uppercase; color: var(--arg); }
+  h1 { font-size: clamp(38px, 6vw, 64px); line-height: 1.05; margin: 14px 0 18px; letter-spacing: -.01em; max-width: 880px; }
+  .dek { font-size: 22px; line-height: 1.45; color: #3c3c3c; max-width: 760px; margin: 0; }
+  .byline { font: 14px/1.5 var(--sans); color: var(--muted); margin-top: 22px; padding-top: 16px;
+            border-top: 1px solid var(--line); max-width: 760px; }
+  .byline b { color: var(--ink); }
+
+  /* ---------- Cifras clave ---------- */
+  .stats { max-width: 1040px; margin: 28px auto 8px; padding: 0 24px; display: grid;
+           grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 16px; }
+  .stat { background: var(--card); border: 1px solid var(--line); border-top: 4px solid var(--arg);
+          padding: 18px 20px; border-radius: 4px; }
+  .stat .num { font: 700 44px/1 var(--sans); color: var(--arg); letter-spacing: -.02em; }
+  .stat .txt { font: 15px/1.45 var(--sans); color: #333; margin-top: 8px; }
+  .stat .txt small { color: var(--muted); }
+
+  /* ---------- Cuerpo ---------- */
+  main { padding-bottom: 40px; }
+  .chapter { max-width: 720px; margin: 0 auto; padding: 56px 24px 0; }
+  .chapter .num { font: 700 13px/1 var(--sans); letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+  h2 { font-size: 34px; line-height: 1.15; margin: 10px 0 18px; }
+  h3 { font: 700 19px/1.3 var(--sans); margin: 32px 0 10px; }
+  p { margin: 0 0 1.05em; }
+  .hl { color: var(--arg); font-weight: 700; }
+  .hl-comp { color: var(--comp); font-weight: 700; }
+
+  figure.viz { max-width: 1000px; margin: 32px auto 8px; padding: 0 24px; }
+  .viz-card { background: var(--card); border: 1px solid var(--line); border-radius: 6px; padding: 24px 20px 16px;
+              overflow-x: auto; box-shadow: 0 1px 2px rgba(0,0,0,.04); }
+  .viz-card > div { min-height: 200px; }
+  .vega-bindings { font: 13px var(--sans); margin-top: 10px; display: flex; flex-wrap: wrap; gap: 8px 20px; }
+  .vega-bind select, .vega-bind input { font: 13px var(--sans); }
+  figcaption { font: 14px/1.5 var(--sans); color: var(--muted); max-width: 720px; margin: 12px auto 0; }
+  figcaption b { color: #333; }
+  .error { font: 14px var(--sans); color: #b00020; }
+
+  .answer { max-width: 720px; margin: 24px auto 0; padding: 0 24px; }
+  .answer div { border-left: 4px solid var(--arg); background: #fff4ef; padding: 14px 18px; border-radius: 0 4px 4px 0;
+                font: 16px/1.55 var(--sans); }
+
+  /* ---------- Metodología ---------- */
+  .method { background: #f1efe9; border-top: 1px solid var(--line); margin-top: 72px; }
+  .method .inner { max-width: 880px; margin: 0 auto; padding: 48px 24px 56px; font: 15.5px/1.6 var(--sans); }
+  .method h2 { font-family: var(--serif); }
+  .method ol, .method ul { padding-left: 1.3em; }
+  .method li { margin-bottom: .55em; }
+  table { width: 100%; border-collapse: collapse; font-size: 14px; margin: 8px 0 8px; background: #fff; }
+  th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { background: #faf9f6; font-weight: 600; }
+  code { font: 13px/1.4 ui-monospace, Menlo, Consolas, monospace; background: rgba(0,0,0,.05); padding: 1px 4px; border-radius: 3px; }
+  details { background: #fff; border: 1px solid var(--line); border-radius: 4px; padding: 10px 16px; margin: 10px 0; }
+  details summary { cursor: pointer; font-weight: 600; }
+  .pipeline { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; margin: 12px 0; }
+  .pipeline div { background: #fff; border: 1px solid var(--line); border-radius: 4px; padding: 12px 14px; font-size: 14px; }
+  .pipeline b { display: block; margin-bottom: 4px; }
+
+  footer { background: var(--ink); color: #bdbdbd; font: 13px/1.6 var(--sans); }
+  footer .inner { max-width: 1040px; margin: 0 auto; padding: 22px 24px; }
+  footer b { color: #fff; }
+
+  @media (max-width: 640px) {
+    body { font-size: 17px; }
+    .hero { padding-top: 40px; }
+    .dek { font-size: 19px; }
+    h2 { font-size: 28px; }
+  }
+</style>
+</head>
+<body>
+
+<header class="masthead">
+  <div class="inner">
+    <span><strong>Trabajo Práctico Final</strong> · CD.06 — InfoVis</span>
+    <span class="grupo">Grupo 9: <b>Matías Odello</b>, <b>Federico Kosoy</b> y <b>Myrna Oskierko</b></span>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="kicker">Educación · Datos del Banco Mundial</div>
+  <h1>La paradoja educativa argentina</h1>
+  <p class="dek">Casi todos los chicos argentinos van a la escuela y los jóvenes se inscriben en la universidad como en los países desarrollados. Sin embargo, aprenden y se reciben muy por debajo de lo que se esperaría.</p>
+  <div class="byline">Por <b>Matías Odello</b>, <b>Federico Kosoy</b> y <b>Myrna Oskierko</b> · Grupo 9 · Diciembre de 2026 · Datos: World Bank Data360 API</div>
+</section>
+
+<div class="stats">
+  <div class="stat"><div class="num">59%</div>
+    <div class="txt">de los chicos de 10 años no puede leer y comprender un texto simple <small>(2019)</small></div></div>
+  <div class="stat"><div class="num">+27 pts</div>
+    <div class="txt">de pobreza de aprendizaje por encima de lo esperado para el ingreso del país <small>(8.º de 110 países)</small></div></div>
+  <div class="stat"><div class="num">22%</div>
+    <div class="txt">de los jóvenes de 30 a 34 años tiene título universitario; para su nivel de matrícula se esperaría el 50% <small>(el mayor desvío entre 120 países)</small></div></div>
+</div>
+
+<main>
+
+  <!-- ===================== 1 ===================== -->
+  <section class="chapter" id="escuela">
+    <div class="num">Parte 1 · La escuela</div>
+    <h2>Más chicos en el aula, menos que aprenden</h2>
+    <p>El Banco Mundial llama <em>pobreza de aprendizaje</em> al porcentaje de chicos de 10 años que no pueden leer y comprender un texto simple, acorde a su edad. Para América Latina, el dato sale de las evaluaciones regionales de la UNESCO, que toman la misma prueba en todos los países: SERCE en 2006, TERCE en 2013 y ERCE en 2019.</p>
+    <p>En Argentina, ese porcentaje pasó de <span class="hl">55,5% en 2006</span> a <span class="hl">53,8% en 2013</span> y a <span class="hl">59,1% en 2019</span>: hoy, seis de cada diez chicos no entienden lo que leen. En el mismo período, <span class="hl-comp">Perú</span> pasó de 68,4% a 44,4%. Empezó 13 puntos peor que Argentina y terminó 15 puntos mejor. Brasil también mejoró, de 51,3% a 46,9%.</p>
+  </section>
+
+  <figure class="viz">
+    <div class="viz-card"><div id="viz1"></div></div>
+    <figcaption><b>Cómo leerlo:</b> cada línea es un país; más abajo es mejor. Usá el menú para cambiar el país que se compara con Argentina. Acercá el mouse a una línea gris para ver qué país es. Pasá el mouse por los puntos para ver el puesto regional y el cambio desde la primera evaluación. Chile y Trinidad y Tobago no aparecen porque participaron en una sola de estas tres evaluaciones.</figcaption>
+  </figure>
+
+  <div class="answer"><div><b>Respuesta:</b> Argentina empeoró mientras parte de la región avanzaba. De los 14 países evaluados en 2006 y en 2019, la mitad mejoró. Argentina pasó del 6.º puesto regional en 2006 (de 14 países) al 7.º en 2019 (de 15).</div></div>
+
+  <!-- ===================== 2 ===================== -->
+  <section class="chapter" id="ingreso">
+    <div class="num">Parte 2 · El contexto</div>
+    <h2>No es (solo) una cuestión de plata</h2>
+    <p>Los países más ricos suelen tener menos pobreza de aprendizaje. La relación es fuerte: la correlación entre el logaritmo del PBI per cápita y la pobreza de aprendizaje es de −0,85. Por eso la pregunta justa no es si Argentina está peor que Finlandia, sino si está peor que los países con su mismo nivel de ingreso.</p>
+    <p>La respuesta es sí, y por mucho. Con un PBI per cápita de unos 26.600 dólares (PPA), los países con ese ingreso tienen en promedio alrededor de <b>32%</b> de pobreza de aprendizaje. Argentina tiene <span class="hl">59%</span>. Países con ingresos parecidos, como Chile (27%), Costa Rica (34%), Uruguay (44%) o Turquía (19%), están mucho mejor.</p>
+    <p>Además, el problema no es el acceso: solo el <b>0,5%</b> de los chicos argentinos está fuera de la escuela. Casi toda la pobreza de aprendizaje ocurre <b>dentro del aula</b>.</p>
+  </section>
+
+  <figure class="viz">
+    <div class="viz-card"><div id="viz2"></div></div>
+    <figcaption><b>Cómo leerlo:</b> cada círculo es un país, y su tamaño indica la población. La línea punteada marca el nivel típico de los países con cada ingreso; los que están por encima tienen más pobreza de aprendizaje de la esperada. Hacé click en un país para ver, abajo, si el problema son los chicos fuera de la escuela o los que están en el aula sin aprender (Shift+click suma países). Hacé click en la leyenda para filtrar por región.</figcaption>
+  </figure>
+
+  <div class="answer"><div><b>Respuesta:</b> No. Argentina tiene 27 puntos más de pobreza de aprendizaje que lo esperado para su ingreso: es el 8.º país del mundo que más se aleja de lo esperado, entre 110 con más de un millón de habitantes. Y casi todo ese déficit ocurre entre chicos que sí van a la escuela.</div></div>
+
+  <!-- ===================== 3 ===================== -->
+  <section class="chapter" id="universidad">
+    <div class="num">Parte 3 · La universidad</div>
+    <h2>Entrar no es recibirse</h2>
+    <p>La historia se repite en la universidad. Entre 2005 y 2012, cuando la generación que hoy tiene entre 30 y 34 años estaba en edad universitaria, la matrícula universitaria argentina promedió <b>71%</b>, casi lo mismo que la de España (73%). Hoy, el 52% de los españoles de esa edad tiene título. En Argentina, solo el <span class="hl">22%</span>.</p>
+    <p>En el mundo, inscribir más estudiantes suele traducirse en más graduados: la correlación entre ambas variables es de 0,84. Argentina es la excepción más grande. Para su nivel de matrícula se esperaría alrededor de un <b>50%</b> de graduados, y tiene menos de la mitad. <span class="hl-comp">Chile</span>, con menos matrícula (60%), tiene el doble de graduados (45%).</p>
+  </section>
+
+  <figure class="viz">
+    <div class="viz-card"><div id="viz3"></div></div>
+    <figcaption><b>Cómo leerlo:</b> el eje horizontal muestra cuántos se inscribían en la universidad; el vertical, cuántos de esa generación tienen hoy un título. La línea punteada es la relación típica entre países, y la línea vertical punteada mide cuánto le falta a cada país resaltado para llegar a lo esperado. Con el deslizador podés excluir países chicos, y con el menú, elegir con quién comparar a Argentina.</figcaption>
+  </figure>
+
+  <div class="answer"><div><b>Respuesta:</b> En general sí. Pero Argentina es el país que más se aleja de esa regla: tiene 28 puntos menos de graduados que los esperados para su matrícula, el mayor desvío entre 120 países. El resultado se mantiene con todas las ventanas de años y umbrales de población que probamos.</div></div>
+
+  <!-- ===================== Cierre ===================== -->
+  <section class="chapter" id="cierre">
+    <div class="num">Cierre</div>
+    <h2>Mucha escuela, poco aprendizaje</h2>
+    <p>Las tres piezas cuentan una misma historia. Argentina logró algo que muchos países todavía no consiguieron: que casi todos los chicos vayan a la escuela y que la universidad sea masiva. Pero ese acceso no se traduce en aprendizaje ni en títulos. El problema aparece a los 10 años, no se explica por el nivel de ingreso del país y vuelve a aparecer en la universidad.</p>
+    <p>Los datos no dicen <em>por qué</em> pasa esto: muestran correlaciones, no causas. Lo que sí muestran es que, en educación, la pregunta pendiente para Argentina no es cuántos llegan al aula sino cuánto aprenden una vez adentro.</p>
+  </section>
+
+</main>
+
+<!-- ===================== Metodología ===================== -->
+<section class="method" id="metodologia">
+  <div class="inner">
+    <h2>Metodología, supuestos y limitaciones</h2>
+
+    <h3>Fuente</h3>
+    <p>Todos los datos provienen de la <a href="https://data360.worldbank.org/en/api">World Bank Data360 API</a> (endpoint <code>/data</code>). Usamos tres bases: <b>WB_LPGD</b> (Learning Poverty Global Database), <b>WB_HCIP</b> (Human Capital Index Plus) y <b>WB_WDI</b> (World Development Indicators). Para clasificar países por región y separarlos de los agregados usamos la versión anterior de la misma API (v2, en español), porque Data360 no tiene un endpoint de países.</p>
+
+    <table>
+      <tr><th>Indicador</th><th>Código</th><th>Uso</th></tr>
+      <tr><td>Pobreza de aprendizaje (%)</td><td><code>WB_LPGD_SE_LPV_PRIM</code></td><td>Partes 1 y 2</td></tr>
+      <tr><td>Niños fuera de la escuela (%)</td><td><code>WB_LPGD_SE_LPV_PRIM_SD</code></td><td>Parte 2 (composición)</td></tr>
+      <tr><td>PBI per cápita, PPA (US$ 2021)</td><td><code>WB_WDI_NY_GDP_PCAP_PP_KD</code></td><td>Parte 2</td></tr>
+      <tr><td>Población total</td><td><code>WB_WDI_SP_POP_TOTL</code></td><td>Partes 2 y 3 (tamaño y filtros)</td></tr>
+      <tr><td>Matrícula universitaria bruta (%)</td><td><code>WB_WDI_SE_TER_ENRR</code></td><td>Parte 3</td></tr>
+      <tr><td>Finalización universitaria, 30–34 años (%)</td><td><code>HD_HCIP_TERT</code></td><td>Parte 3</td></tr>
+      <tr><td>Gasto educativo (% PBI y por alumno)</td><td><code>WB_WDI_SE_XPD_TOTL_GD_ZS</code>, <code>WB_WDI_SE_XPD_PRIM_PC_ZS</code></td><td>Exploración y tooltips</td></tr>
+    </table>
+
+    <h3>Supuestos y decisiones</h3>
+    <ol>
+      <li><b>Solo países:</b> descartamos los agregados (regiones, grupos de ingreso, "Mundo") y, en cada dimensión, nos quedamos con el valor total (<code>_T</code>, o <code>_Z</code> en el HCI+).</li>
+      <li><b>Comparación regional (parte 1):</b> usamos solo las tres rondas de UNESCO-LLECE (2006, 2013 y 2019), que aplican la misma prueba en todos los países, e incluimos los países con al menos dos rondas.</li>
+      <li><b>Comparación mundial (parte 2):</b> tomamos la última medición de cada país desde 2010 (114 países), con el PBI y la población del mismo año. Quedaron afuera 11 países cuya última medición es anterior a 2010.</li>
+      <li><b>Composición de la pobreza de aprendizaje:</b> el Banco Mundial la define como la suma de dos grupos. "Fuera de la escuela" es el indicador <code>SD</code>; "en la escuela sin aprender" se calcula como <code>LP − SD</code>, para que ambas partes estén expresadas sobre el total de chicos.</li>
+      <li><b>Nivel esperado según el ingreso:</b> es una recta por mínimos cuadrados, <code>LP = a + b·ln(PBI pc)</code>, ajustada con los 110 países de más de un millón de habitantes (r = −0,85). Usamos el logaritmo porque la relación es más lineal en esa escala: con todos los países, r = −0,86 usando el logaritmo y −0,72 sin él. Los valores esperados se acotan a 0–100%.</li>
+      <li><b>Universidad (parte 3):</b> comparamos la matrícula promedio de 2005–2012 (con al menos tres años con dato) con la finalización de 2025, porque es la misma generación: quienes hoy tienen 30–34 años tenían 17–24 en ese período. La relación típica es una recta ajustada con los 120 países de más de un millón de habitantes (r = 0,84). Descartamos los valores iguales a 0% o a 100%, que en la fuente son errores (Bermudas, Hong Kong y San Vicente y las Granadinas).</li>
+      <li><b>Umbral de un millón de habitantes:</b> evita que los microestados, con estimaciones menos confiables, muevan las rectas. Lo pusimos a prueba: con umbrales de 0 a 10 millones, Argentina queda entre el 4.º y el 8.º puesto en la parte 2, y siempre 1.ª en la parte 3. En esta última probamos además cuatro ventanas de años distintas.</li>
+      <li><b>Por qué no contamos la historia del gasto:</b> el gasto educativo como porcentaje del PBI casi no se relaciona con los resultados, y la relación del gasto por alumno se reduce a la mitad o menos al descontar el nivel de ingreso del país (correlación parcial).</li>
+    </ol>
+
+    <h3>Limitaciones</h3>
+    <ul>
+      <li><b>Son correlaciones entre países, no relaciones de causa y efecto.</b></li>
+      <li>El último dato de aprendizaje de Argentina es de <b>2019, antes de la pandemia</b>, y no está separado por sexo.</li>
+      <li>La finalización universitaria del HCI+ es una <b>estimación del Banco Mundial</b> que se publica cada cinco años. Por eso usamos solo el valor de 2025.</li>
+      <li>La matrícula bruta puede superar el 100%, porque incluye a estudiantes mayores que la edad teórica.</li>
+      <li>La base EdStats tiene más indicadores universitarios, pero la API solo entrega datos de 35 de sus 1.073 indicadores. Para usar un único método de acceso, elegimos indicadores equivalentes de otras bases.</li>
+    </ul>
+
+    <h3>Reproducibilidad</h3>
+    <div class="pipeline">
+      <div><b>0 · <code>explore.py</code></b>Inventario del catálogo completo de la API (<code>datasets.md</code>).</div>
+      <div><b>1 · <a href="eda.ipynb"><code>eda.ipynb</code></a></b>Exploración y descarga de los datos crudos a <code>data/raw/</code>.</div>
+      <div><b>2 · <a href="wrangling.ipynb"><code>wrangling.ipynb</code></a></b>Limpieza, ajustes y pruebas de sensibilidad. Genera <code>data/clean/</code>.</div>
+      <div><b>3 · <a href="visualizaciones.ipynb"><code>visualizaciones.ipynb</code></a></b>Gráficos en Altair. Exporta <code>visualizaciones/</code>.</div>
+    </div>
+    <details>
+      <summary>¿Cómo se generan los gráficos de esta página?</summary>
+      <p>El notebook <code>visualizaciones.ipynb</code> exporta las tres especificaciones de Vega-Lite a <code>visualizaciones/specs.js</code>, y esta página las dibuja con <code>vega-embed</code>. Así la página muestra siempre exactamente lo que genera el notebook. Cada gráfico también está disponible como HTML independiente en la carpeta <code>visualizaciones/</code>. Las librerías de Vega se cargan desde un CDN, así que la página necesita conexión a internet.</p>
+    </details>
+  </div>
+</section>
+
+<footer>
+  <div class="inner">
+    <b>Trabajo Práctico Final · CD.06 — InfoVis</b> · Grupo 9: Matías Odello, Federico Kosoy y Myrna Oskierko<br>
+    Fuente de datos: Banco Mundial, Data360 API (WB_LPGD, WB_HCIP, WB_WDI). Elaboración propia.
+  </div>
+</footer>
+
+<script>
+  const opciones = { actions: false, renderer: "svg", formatLocale: window.FORMAT_LOCALE };
+  const graficos = { viz1: "grafico_1", viz2: "grafico_2", viz3: "grafico_3" };
+  for (const [id, clave] of Object.entries(graficos)) {
+    const el = document.getElementById(id);
+    if (!window.SPECS || !window.vegaEmbed) {
+      el.innerHTML = '<p class="error">No se pudo cargar el gráfico. Verificá la conexión a internet (las librerías de Vega se cargan desde un CDN) y que exista <code>visualizaciones/specs.js</code>.</p>';
+      continue;
+    }
+    vegaEmbed(el, window.SPECS[clave], opciones).catch(err => {
+      el.innerHTML = '<p class="error">Error al dibujar el gráfico: ' + err.message + '</p>';
+    });
+  }
+</script>
+</body>
+</html>
